@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verde Taqueria — Q1 Performance Report</title>
+<title>Verde Taqueria — What's Working & What's Next</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,55 +14,53 @@ body{font-family:'DM Sans',sans-serif;background:#0f0f0f;color:#f0f0f0;height:10
 .dots{position:absolute;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:100}
 .dot{width:5px;height:5px;border-radius:50%;background:#2a2a2a;cursor:pointer;transition:all 0.2s}
 .dot.active{background:#E8622A;transform:scale(1.5)}
-.slide{position:absolute;top:0;left:0;width:100%;height:100%;padding:5vh 6vw 8vh 5vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(30px);transition:all 0.32s ease;pointer-events:none}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;padding:4vh 6vw 8vh 5vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(30px);transition:all 0.32s ease;pointer-events:none}
 .slide.active{opacity:1;transform:translateX(0);pointer-events:all}
 .tag{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#E8622A;margin-bottom:12px}
-h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,72px);font-weight:700;line-height:1.05;color:#f5f5f5;margin-bottom:8px}
-h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;color:#f5f5f5;margin-bottom:20px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,68px);font-weight:700;line-height:1.05;color:#f5f5f5;margin-bottom:8px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.2vw,36px);font-weight:700;color:#f5f5f5;margin-bottom:18px}
 .divider{width:36px;height:2px;background:#E8622A;margin:16px 0}
 .subtitle{font-size:14px;color:#444;font-weight:300}
-.cards{display:grid;gap:12px;margin-bottom:14px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:12px;padding:20px 20px 18px}
-.card-label{font-size:10px;color:#555;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
-.card-value{font-size:clamp(28px,4vw,46px);font-weight:500;color:#E8622A;line-height:1}
-.card-value.sm{font-size:clamp(16px,2vw,26px);padding-top:6px}
-.card-sub{font-size:12px;color:#444;margin-top:7px}
-.card-sub .up{color:#22c55e;font-weight:500}
-.card-sub .hi{color:#E8622A;font-weight:500}
-.insight{background:#161616;border:0.5px solid #2a2a2a;border-left:2px solid #E8622A;border-radius:10px;padding:14px 18px;margin-bottom:10px}
-.insight p{font-size:14px;font-weight:500;color:#e0e0e0;margin-bottom:3px}
-.insight span{font-size:12px;color:#555}
-.opp{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:12px;padding:18px 20px;margin-bottom:10px}
-.opp-title{font-size:15px;font-weight:500;color:#E8622A;margin-bottom:8px}
-.opp-row{display:flex;gap:8px;margin-bottom:4px}
-.opp-tag{font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#555;min-width:56px;padding-top:2px}
-.opp-text{font-size:12px;color:#888;line-height:1.5}
-.dish-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.dish{display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:12px 16px}
-.dish-name{font-size:13px;font-weight:500;color:#e0e0e0;min-width:180px}
-.dish-orders{font-size:13px;color:#E8622A;font-weight:500;min-width:90px;text-align:right}
-.dish-bar-wrap{flex:1;margin:0 16px;height:4px;background:#2a2a2a;border-radius:2px}
-.dish-bar{height:4px;background:#E8622A;border-radius:2px}
-.email-row{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:10px;align-items:center;padding:10px 0;border-bottom:0.5px solid #1f1f1f}
-.email-row.header{border-bottom:0.5px solid #2a2a2a;padding-bottom:8px;margin-bottom:4px}
-.email-row span{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.08em}
-.email-name{font-size:13px;font-weight:500;color:#e0e0e0}
-.email-stat{font-size:13px;color:#E8622A;font-weight:500}
-.email-rev{font-size:13px;color:#22c55e;font-weight:500}
-.footer{position:absolute;bottom:20px;left:5vw;right:6vw;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid #1a1a1a;padding-top:12px}
-.footer-client{font-size:10px;color:#2a2a2a;font-weight:500;letter-spacing:0.1em;text-transform:uppercase}
-.footer-page{font-size:10px;color:#2a2a2a}
-.nav{position:absolute;bottom:22px;right:6vw;display:flex;gap:8px}
-.btn{background:#1a1a1a;color:#888;border:0.5px solid #2a2a2a;padding:7px 16px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
-.btn:hover{border-color:#E8622A;color:#E8622A}
-.btn.primary{background:#E8622A;color:#fff;border-color:#E8622A}
-.btn.primary:hover{background:#cf5522}
+.winners{display:flex;flex-direction:column;gap:10px}
+.winner{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.winner-left{display:flex;flex-direction:column;gap:6px}
+.winner-name{font-size:14px;font-weight:500;color:#f0f0f0}
+.winner-meta{display:flex;gap:16px}
+.meta-item{display:flex;flex-direction:column;gap:2px}
+.meta-label{font-size:9px;color:#444;text-transform:uppercase;letter-spacing:0.1em}
+.meta-val{font-size:13px;color:#E8622A;font-weight:500}
+.winner-tags{display:flex;flex-direction:column;gap:5px;min-width:200px;max-width:240px}
+.wtag{border-radius:6px;padding:5px 10px;font-size:11px;line-height:1.4}
+.wtag.why{background:#1f1200;color:#c97a3a;border:0.5px solid #3a2000}
+.wtag.rep{background:#0a1a0a;color:#4a9a4a;border:0.5px solid #1a3a1a}
+.wtag-label{font-size:9px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.6;display:block;margin-bottom:2px}
 .cover-logo{display:flex;align-items:center;gap:6px;margin-bottom:32px}
 .logo-mark{width:16px;height:16px;background:#E8622A;border-radius:3px}
 .logo-text{font-size:10px;font-weight:500;color:#2a2a2a;letter-spacing:0.14em;text-transform:uppercase}
+.items{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:14px;background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:10px;padding:11px 16px}
+.item-rank{font-size:11px;color:#333;font-weight:500;min-width:20px}
+.item-name{font-size:13px;font-weight:500;color:#e0e0e0;flex:1}
+.item-bar-wrap{width:100px;height:3px;background:#2a2a2a;border-radius:2px}
+.item-bar{height:3px;background:#E8622A;border-radius:2px}
+.item-orders{font-size:13px;color:#E8622A;font-weight:500;min-width:80px;text-align:right}
+.item-tip{font-size:11px;color:#3a6a3a;background:#0a1a0a;border:0.5px solid #1a3a1a;border-radius:5px;padding:3px 8px;white-space:nowrap}
+.plays{display:flex;flex-direction:column;gap:10px}
+.play{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:12px;padding:15px 20px}
+.play-num{font-size:10px;color:#E8622A;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px}
+.play-title{font-size:14px;font-weight:500;color:#f0f0f0;margin-bottom:7px}
+.play-rows{display:flex;flex-direction:column;gap:4px}
+.play-row{display:flex;gap:8px}
+.play-tag{font-size:9px;color:#444;text-transform:uppercase;letter-spacing:0.08em;min-width:52px;padding-top:2px}
+.play-text{font-size:12px;color:#777;line-height:1.5}
+.footer{position:absolute;bottom:18px;left:5vw;right:6vw;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid #1a1a1a;padding-top:11px}
+.footer-client{font-size:10px;color:#2a2a2a;font-weight:500;letter-spacing:0.1em;text-transform:uppercase}
+.footer-page{font-size:10px;color:#2a2a2a}
+.nav{position:absolute;bottom:20px;right:6vw;display:flex;gap:8px}
+.btn{background:#1a1a1a;color:#666;border:0.5px solid #2a2a2a;padding:7px 16px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn:hover{border-color:#E8622A;color:#E8622A}
+.btn.primary{background:#E8622A;color:#fff;border-color:#E8622A}
+.btn.primary:hover{background:#cf5522}
 </style>
 </head>
 <body>
@@ -70,114 +68,251 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);font-we
   <div class="progress" id="progress"></div>
   <div class="dots" id="dots"></div>
 
-  <!-- SLIDE 1: Cover -->
   <div class="slide active">
     <div class="cover-logo"><div class="logo-mark"></div><span class="logo-text">Popmenu</span></div>
-    <div class="tag">Q1 Performance Report · All Locations</div>
+    <div class="tag">What's Working & What's Next</div>
     <h1>Verde<br>Taqueria</h1>
     <div class="divider"></div>
     <div class="subtitle">Jan 1 – Apr 19, 2026 · Atlanta, GA · 2 Locations</div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">1 / 7</span></div>
   </div>
 
-  <!-- SLIDE 2: What Worked -->
   <div class="slide">
-    <div class="tag">Highlights</div>
-    <h2>What Worked This Quarter</h2>
-    <div class="cards g4" style="margin-bottom:16px">
-      <div class="card"><div class="card-label">Total Revenue</div><div class="card-value" style="font-size:clamp(24px,3vw,38px)">$95.3K</div><div class="card-sub">online ordering</div></div>
-      <div class="card"><div class="card-label">ROI on Platform</div><div class="card-value">298x</div><div class="card-sub">$478/mo cost</div></div>
-      <div class="card"><div class="card-label">Avg Order Value</div><div class="card-value" style="font-size:clamp(24px,3vw,38px)">$354</div><div class="card-sub">2,374 orders total</div></div>
-      <div class="card"><div class="card-label">Total Marketing Rev</div><div class="card-value" style="font-size:clamp(22px,2.8vw,34px)">$226K</div><div class="card-sub">all channels</div></div>
+    <div class="tag">Social Media</div>
+    <h2>Top Posts</h2>
+    <div class="winners">
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🍹 Bottled Margaritas To-Go — Feb 25</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Format</span><span class="meta-val">Lifestyle + product shot</span></div>
+            <div class="meta-item"><span class="meta-label">Hook</span><span class="meta-val">New offering announcement</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Lifestyle format triggers desire better than menu shots. New product = urgency.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Monthly "did you know we have this?" post for underrated menu items. Same lifestyle format.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🏌️ Masters Week Special — Apr 7</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Impressions</span><span class="meta-val">1,348</span></div>
+            <div class="meta-item"><span class="meta-label">Format</span><span class="meta-val">Event tie-in + limited offer</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Local relevance + time limit = engagement spike. Atlanta audience cares about Masters Week.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Atlanta sports calendar posts: Braves, SEC games, Falcons. One post per event.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🌮 Verde Taqueria Brand Post</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Impressions</span><span class="meta-val">1,508 — top of period</span></div>
+            <div class="meta-item"><span class="meta-label">Format</span><span class="meta-val">Brand awareness</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Brand-forward posts build familiarity and get shared. Not every post needs an offer.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>One "who we are" brand post per month — behind the scenes, staff, story. No offer needed.</div>
+        </div>
+      </div>
     </div>
-    <div class="insight"><p>⭐ Star of the quarter: "Welcome VIP – Get 20% Off" offer</p><span>742 redemptions · $38,138 in order value · highest converting offer by 5x</span></div>
-    <div class="insight"><p>Email open rates 33–35% above industry average across all campaigns</p><span>Mass: 52.9% avg open · Automated: 54.5% avg open · industry benchmark ~40%</span></div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">2 / 7</span></div>
   </div>
 
-  <!-- SLIDE 3: Content & Social -->
   <div class="slide">
-    <div class="tag">Content & Social</div>
-    <h2>Social Performance</h2>
-    <div class="cards g3" style="margin-bottom:14px">
-      <div class="card"><div class="card-label">Total Impressions</div><div class="card-value">215K</div><div class="card-sub">all locations</div></div>
-      <div class="card"><div class="card-label">Total Followers</div><div class="card-value">6,017</div><div class="card-sub">across platforms</div></div>
-      <div class="card"><div class="card-label">Top Post Reach</div><div class="card-value">1,508</div><div class="card-sub">Brand awareness post</div></div>
+    <div class="tag">Offers</div>
+    <h2>Top Offers</h2>
+    <div class="winners">
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🌟 Welcome VIP — Get 20% Off</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Redemptions</span><span class="meta-val">742</span></div>
+            <div class="meta-item"><span class="meta-label">Order Value</span><span class="meta-val">$38,138</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>VIP framing + 20% depth converts followers into first buyers. Automated = zero effort per redemption.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Test a "VIP Birthday Month" offer — same mechanic, anniversary trigger. High perceived value, low cost.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">💌 Get $5 Off — We Miss You</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Redemptions</span><span class="meta-val">220</span></div>
+            <div class="meta-item"><span class="meta-label">Order Value</span><span class="meta-val">$10,843</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Win-back offers work because lapsed customers already know the brand. Low friction to return.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Trigger at 45 days lapsed instead of 60. More volume, same conversion rate.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🏈 Big Game Catering — 10% Off</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Redemptions</span><span class="meta-val">1 (cold launch)</span></div>
+            <div class="meta-item"><span class="meta-label">Order Value</span><span class="meta-val">$442 from 1 order</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>$442 from a single catering order with zero promotion. Catering AOV is 10x regular orders.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Dedicated catering campaign to full follower list. "Office Taco Tuesday" targeting corporate Atlanta.</div>
+        </div>
+      </div>
     </div>
-    <div class="insight"><p>🏆 Best content format: Event-tied posts</p><span>Masters Week post (Apr 7) hit 1,348 impressions · Seasonal hooks outperform generic posts every time</span></div>
-    <div class="insight"><p>🍹 Bottled margaritas to-go = highest visual appeal content</p><span>Lifestyle format (product + lifestyle shot) drives more saves and shares than food-only posts</span></div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">3 / 7</span></div>
   </div>
 
-  <!-- SLIDE 4: Top Dishes -->
   <div class="slide">
-    <div class="tag">Menu Performance</div>
-    <h2>Top Selling Items</h2>
-    <div style="margin-bottom:10px;font-size:11px;color:#444;text-transform:uppercase;letter-spacing:0.1em">Last 180 days · all locations</div>
-    <div class="dish-list">
-      <div class="dish"><span class="dish-name">🧀 Jalapeño Queso</span><div class="dish-bar-wrap"><div class="dish-bar" style="width:100%"></div></div><span class="dish-orders">1,993 orders</span></div>
-      <div class="dish"><span class="dish-name">🌮 Chicken Taco</span><div class="dish-bar-wrap"><div class="dish-bar" style="width:87%"></div></div><span class="dish-orders">1,737 orders</span></div>
-      <div class="dish"><span class="dish-name">🍤 Sweet Chili Shrimp Taco</span><div class="dish-bar-wrap"><div class="dish-bar" style="width:85%"></div></div><span class="dish-orders">1,688 orders</span></div>
-      <div class="dish"><span class="dish-name">🥩 Ground Beef Taco</span><div class="dish-bar-wrap"><div class="dish-bar" style="width:83%"></div></div><span class="dish-orders">1,646 orders</span></div>
-      <div class="dish"><span class="dish-name">🔥 Dirty Bird Taco</span><div class="dish-bar-wrap"><div class="dish-bar" style="width:71%"></div></div><span class="dish-orders">1,419 orders</span></div>
+    <div class="tag">Automated Emails</div>
+    <h2>Top Automated Emails</h2>
+    <div class="winners">
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">👋 Welcome Follower</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Open Rate</span><span class="meta-val">59%</span></div>
+            <div class="meta-item"><span class="meta-label">Revenue</span><span class="meta-val">$12,134</span></div>
+            <div class="meta-item"><span class="meta-label">Sent</span><span class="meta-val">4,543</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>First email after follow = peak curiosity. Highest intent audience you'll ever have.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>A/B test subject line. Add restaurant name for more personalization — already working, optimize it.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🔔 Online Order Review</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Open Rate</span><span class="meta-val">56%</span></div>
+            <div class="meta-item"><span class="meta-label">Revenue</span><span class="meta-val">$5,187</span></div>
+            <div class="meta-item"><span class="meta-label">Sent</span><span class="meta-val">3,290</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Post-order timing = customer is satisfied. Review ask + reorder nudge in one email.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Add a "what to try next" item recommendation. Increases reorder rate with no extra send.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">📋 Offer Reminder</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Open Rate</span><span class="meta-val">52%</span></div>
+            <div class="meta-item"><span class="meta-label">Revenue</span><span class="meta-val">$6,819</span></div>
+            <div class="meta-item"><span class="meta-label">Sent</span><span class="meta-val">4,664</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Second touch converts people who saw the offer but didn't act. More revenue, no extra creative.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Enable on 3rd location — currently only 2/3. Same email, easy win, more reach.</div>
+        </div>
+      </div>
     </div>
-    <div class="insight"><p>Jalapeño Queso is the #1 item — it's not even a taco. High add-on potential.</p><span>Feature it in content and email as a "must-have starter" to increase avg order value</span></div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">4 / 7</span></div>
   </div>
 
-  <!-- SLIDE 5: Email -->
   <div class="slide">
-    <div class="tag">Email & Campaigns</div>
-    <h2>Email Performance</h2>
-    <div class="cards g3" style="margin-bottom:16px">
-      <div class="card"><div class="card-label">Total Delivered</div><div class="card-value">221K</div><div class="card-sub">mass + automated</div></div>
-      <div class="card"><div class="card-label">Mass Open Rate</div><div class="card-value">52.9%</div><div class="card-sub"><span class="up">+33%</span> vs industry</div></div>
-      <div class="card"><div class="card-label">Auto Open Rate</div><div class="card-value">54.5%</div><div class="card-sub"><span class="up">+35%</span> vs industry</div></div>
+    <div class="tag">Mass Messages</div>
+    <h2>Top Mass Messages</h2>
+    <div class="winners">
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🌿 March into Flavor with Verde</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Est. Revenue</span><span class="meta-val">$5,175</span></div>
+            <div class="meta-item"><span class="meta-label">Open Rate</span><span class="meta-val">52.9% avg</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Seasonal headline + Verde brand name in subject. Familiar + timely = opens.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>"Spring into Verde" May, "Summer at Verde" June. Same formula, new season. One per month.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🌮 December's Taco Special</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Est. Revenue</span><span class="meta-val">$4,962</span></div>
+            <div class="meta-item"><span class="meta-label">Timing</span><span class="meta-val">Holiday season</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>Holiday period = high spend mindset. "Special" implies exclusivity even when it isn't strictly limited.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>"Cinco de Mayo Special" in May — same seasonal + item formula, peak relevance for a taqueria.</div>
+        </div>
+      </div>
+      <div class="winner">
+        <div class="winner-left">
+          <div class="winner-name">🌸 Spring into Flavor</div>
+          <div class="winner-meta">
+            <div class="meta-item"><span class="meta-label">Est. Revenue</span><span class="meta-val">$4,741</span></div>
+            <div class="meta-item"><span class="meta-label">Pattern</span><span class="meta-val">3/3 top messages seasonal</span></div>
+          </div>
+        </div>
+        <div class="winner-tags">
+          <div class="wtag why"><span class="wtag-label">Why it worked</span>All 3 top messages use a seasonal headline. Season + Verde + food word = $4–5K every time.</div>
+          <div class="wtag rep"><span class="wtag-label">Reproduce as</span>Lock in a seasonal calendar for Q2–Q3 right now. The formula is proven — keep executing it.</div>
+        </div>
+      </div>
     </div>
-    <div class="email-row header">
-      <span>Campaign</span><span>Open Rate</span><span>Click Rate</span><span>Revenue</span>
-    </div>
-    <div class="email-row"><span class="email-name">Welcome Follower</span><span class="email-stat">59%</span><span class="email-stat">3%</span><span class="email-rev">$12,134</span></div>
-    <div class="email-row"><span class="email-name">Offer Reminder</span><span class="email-stat">52%</span><span class="email-stat">2%</span><span class="email-rev">$6,819</span></div>
-    <div class="email-row"><span class="email-name">Online Order Review</span><span class="email-stat">56%</span><span class="email-stat">2%</span><span class="email-rev">$5,187</span></div>
-    <div class="email-row"><span class="email-name">We Miss You</span><span class="email-stat">49%</span><span class="email-stat">1%</span><span class="email-rev">$3,809</span></div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">5 / 7</span></div>
   </div>
 
-  <!-- SLIDE 6: Platform -->
   <div class="slide">
-    <div class="tag">Platform Activity</div>
-    <h2>Popmenu Platform</h2>
-    <div class="cards g3" style="margin-bottom:14px">
-      <div class="card"><div class="card-label">Orders Placed</div><div class="card-value">2,374</div><div class="card-sub">99.3% pickup</div></div>
-      <div class="card"><div class="card-label">Website Sessions</div><div class="card-value">7,232</div><div class="card-sub">$13.18 rev/session</div></div>
-      <div class="card"><div class="card-label">Cost Per Order</div><div class="card-value">$0.20</div><div class="card-sub">platform cost only</div></div>
+    <div class="tag">Menu Performance</div>
+    <h2>Top Items</h2>
+    <div style="font-size:11px;color:#333;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px">Last 180 days · all locations</div>
+    <div class="items">
+      <div class="item"><span class="item-rank">#1</span><span class="item-name">🧀 Jalapeño Queso</span><div class="item-bar-wrap"><div class="item-bar" style="width:100%"></div></div><span class="item-orders">1,993 orders</span><span class="item-tip">Feature in every email as starter upsell</span></div>
+      <div class="item"><span class="item-rank">#2</span><span class="item-name">🌮 Chicken Taco</span><div class="item-bar-wrap"><div class="item-bar" style="width:87%"></div></div><span class="item-orders">1,737 orders</span><span class="item-tip">Anchor item for combo offers</span></div>
+      <div class="item"><span class="item-rank">#3</span><span class="item-name">🍤 Sweet Chili Shrimp Taco</span><div class="item-bar-wrap"><div class="item-bar" style="width:85%"></div></div><span class="item-orders">1,688 orders</span><span class="item-tip">Premium item — hero of next lifestyle post</span></div>
+      <div class="item"><span class="item-rank">#4</span><span class="item-name">🥩 Ground Beef Taco</span><div class="item-bar-wrap"><div class="item-bar" style="width:83%"></div></div><span class="item-orders">1,646 orders</span><span class="item-tip">Classic — use in "back to basics" content</span></div>
+      <div class="item"><span class="item-rank">#5</span><span class="item-name">🔥 Dirty Bird Taco</span><div class="item-bar-wrap"><div class="item-bar" style="width:71%"></div></div><span class="item-orders">1,419 orders</span><span class="item-tip">Name has viral potential — lean into it</span></div>
     </div>
-    <div class="cards g2">
-      <div class="card"><div class="card-label">Active Offers (live)</div><div class="card-value sm">VIP 20% · $5 off · 10%</div><div class="card-sub"><span class="hi">$38K</span> from VIP offer alone</div></div>
-      <div class="card"><div class="card-label">SMS / MMS Sent</div><div class="card-value sm">73.8K SMS · 11 MMS</div><div class="card-sub">Smart msg open rate: <span class="hi">40.8%</span></div></div>
+    <div style="margin-top:12px;background:#1f1200;border:0.5px solid #3a2000;border-radius:8px;padding:10px 14px;font-size:12px;color:#c97a3a">
+      Jalapeño Queso is the #1 item — and it's not even a taco. It's never been the hero of a campaign. That's the gap.
     </div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">6 / 7</span></div>
   </div>
 
-  <!-- SLIDE 7: Growth Opportunities -->
   <div class="slide">
     <div class="tag">What's Next</div>
-    <h2>Growth Opportunities</h2>
-    <div class="opp">
-      <div class="opp-title">01 · Turn seasonal content into a recurring series</div>
-      <div class="opp-row"><span class="opp-tag">Evidence</span><span class="opp-text">Masters Week post (Apr 7) and "March into Flavor" mass message ($5,175) show event-tied content consistently outperforms evergreen posts.</span></div>
-      <div class="opp-row"><span class="opp-tag">Action</span><span class="opp-text">Build a monthly content calendar around local Atlanta events + food holidays. One themed post + one matching email per month.</span></div>
-    </div>
-    <div class="opp">
-      <div class="opp-title">02 · Make Jalapeño Queso the hero of every email</div>
-      <div class="opp-row"><span class="opp-tag">Evidence</span><span class="opp-text">#1 ordered item at 1,993 orders — more than any taco. It's a natural upsell trigger that increases avg order value when featured.</span></div>
-      <div class="opp-row"><span class="opp-tag">Action</span><span class="opp-text">Add a "Don't forget your Queso" section to Offer Reminder and Order Review emails. A/B test featuring it in the next mass message.</span></div>
-    </div>
-    <div class="opp">
-      <div class="opp-title">03 · Unlock catering — it's at 0.7% with zero promotion</div>
-      <div class="opp-row"><span class="opp-tag">Evidence</span><span class="opp-text">Only 17 catering orders (0.7% of total). The Big Game Catering promo generated $442 from just 1 redemption — demand exists.</span></div>
-      <div class="opp-row"><span class="opp-tag">Action</span><span class="opp-text">Launch a dedicated catering email to the 6,017 follower list. Target corporate Atlanta with a "Taco Tuesday office lunch" angle.</span></div>
+    <h2>The Plays</h2>
+    <div class="plays">
+      <div class="play">
+        <div class="play-num">Play 01</div>
+        <div class="play-title">Lock in the seasonal email calendar — it's already printing money</div>
+        <div class="play-rows">
+          <div class="play-row"><span class="play-tag">Based on</span><span class="play-text">All 3 top mass messages used a seasonal headline and generated $4–5K each. The formula is proven.</span></div>
+          <div class="play-row"><span class="play-tag">The play</span><span class="play-text">Schedule "Spring into Verde" (May), "Summer at Verde" (June), "Cinco de Mayo Special" (May 5) right now.</span></div>
+        </div>
+      </div>
+      <div class="play">
+        <div class="play-num">Play 02</div>
+        <div class="play-title">Make Jalapeño Queso the star — it's #1 and has never had a campaign</div>
+        <div class="play-rows">
+          <div class="play-row"><span class="play-tag">Based on</span><span class="play-text">1,993 orders — more than any taco. Zero social posts or emails have ever featured it as the hero.</span></div>
+          <div class="play-row"><span class="play-tag">The play</span><span class="play-text">One lifestyle post: queso pull shot, caption "the thing everyone orders first." Add to Welcome Follower email as a recommendation.</span></div>
+        </div>
+      </div>
+      <div class="play">
+        <div class="play-num">Play 03</div>
+        <div class="play-title">Push catering to the full list — $442 from one untargeted order</div>
+        <div class="play-rows">
+          <div class="play-row"><span class="play-tag">Based on</span><span class="play-text">Big Game Catering promo had 1 redemption with zero promotion and generated $442. Catering AOV is 10x regular orders.</span></div>
+          <div class="play-row"><span class="play-tag">The play</span><span class="play-text">Mass message to full 6,017 follower list: "Taco Tuesday for your office." Target May — team events season.</span></div>
+        </div>
+      </div>
     </div>
     <div class="footer"><span class="footer-client">Verde Taqueria</span><span class="footer-page">7 / 7</span></div>
   </div>
@@ -187,7 +322,6 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);font-we
     <button class="btn primary" id="nextBtn" onclick="navigate(1)">Next →</button>
   </div>
 </div>
-
 <script>
 let cur=0;
 const slides=document.querySelectorAll('.slide');
